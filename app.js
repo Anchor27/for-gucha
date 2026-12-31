@@ -255,7 +255,10 @@
       $("#reason").replaceChildren(el("span", big ? "love" : "", big ? words.slice(1) : words));
       pointTo(i + 1);
       segs.forEach((s, k) => s.classList.toggle("lit", lit.has(k) && lit.has((k + 1) % 8)));
-      if (lit.size === 8) { heart.classList.add("full"); setTimeout(() => ready("s-reasons"), 2600); }
+      if (lit.size === 8) { if (heart.classList.contains("full")) return;
+        heart.classList.add("full");
+        setTimeout(() => $("#ilu").classList.add("iloveu"), calm ? 0 : 2800); // time to read the last line first
+        setTimeout(() => ready("s-reasons"), calm ? 800 : 6200); }
     };
     heart.append(b);
   });

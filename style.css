@@ -99,7 +99,16 @@ canvas{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none
 #message p.big{color:var(--candle)}
 
 /* star heart */
-.heart{position:relative;width:min(84vw,340px,calc((var(--h,100vh) - 400px)*1.1));aspect-ratio:100/92}
+.ilu{position:relative;--hw:min(84vw,340px,calc((var(--h,100vh) - 400px)*1.1))}
+.heart{position:relative;width:var(--hw);aspect-ratio:100/92;transition:transform 2s var(--ease)}
+/* all eight lit: I (heart) U */
+.ltr{position:absolute;top:50%;width:calc(var(--hw)*.26);text-align:center;font-size:calc(var(--hw)*.34);line-height:1;color:#fff3d6;text-shadow:0 0 26px #ffc97aaa;opacity:0;pointer-events:none;transition:opacity 1.6s ease,transform 1.8s var(--ease)}
+.ltr.i{left:0;transform:translate(-24px,-50%)}.ltr.u{right:0;transform:translate(24px,-50%)}
+.iloveu .heart{transform:translateX(calc(var(--hw)*-.073)) scale(.5)}
+.iloveu .ltr{opacity:1;transform:translate(calc(var(--hw)*-.038),-50%);transition-delay:1s}
+.iloveu .ltr.u{transition-delay:1.7s}
+.iloveu .heart .fill{fill:#e4483f;opacity:.92;transition-delay:.3s}
+.iloveu .heart .seg{stroke-width:1.8}
 .heart svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .heart path{fill:none;stroke:var(--candle);stroke-width:1;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s ease}
 .heart path.lit{stroke-dashoffset:0}
@@ -165,7 +174,7 @@ h2{font-size:clamp(1.8rem,8vw,2.3rem)}
   #letter-line{font-size:1.75rem;padding-top:14px}
   .stack{--pw:max(170px,calc(var(--h,100vh) - 352px));margin-bottom:12px}
   .shot figcaption{font-size:1.16rem;line-height:1.05}
-  .heart{width:min(84vw,calc((var(--h,100vh) - 330px)*1.1))}
+  .ilu{--hw:min(84vw,calc((var(--h,100vh) - 330px)*1.1))}
   .star{width:52px;height:52px;margin:-26px}
   #reason{font-size:1.3rem;min-height:5.2rem;margin-top:8px}
   #reunion{width:calc((var(--h,100vh) - 400px)*1.5)}
