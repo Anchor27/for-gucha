@@ -234,6 +234,7 @@
   heart.innerHTML = `<svg viewBox="0 0 100 92" aria-hidden="true"><path class="fill" d="M50 24${curves.join("")}Z"/>${P.map((p, i) => `<path class="seg" pathLength="1" d="M${p[0]} ${p[1]}${curves[i]}"/>`).join("")}</svg>`;
   const segs = heart.querySelectorAll(".seg");
   const queue = [...C.inOrder], line8 = {};
+  let peek;
   const pointTo = (from) => { // the next unlit star, clockwise, glows brighter
     heart.querySelectorAll(".star").forEach((s) => s.classList.remove("here"));
     for (let k = 0; k < 8; k++) {
@@ -254,11 +255,16 @@
       const words = C.reasons[line8[i]], big = words[0] === "*";
       $("#reason").replaceChildren(el("span", big ? "love" : "", big ? words.slice(1) : words));
       pointTo(i + 1);
+      if ($("#ilu").classList.contains("iloveu")) { // tapped again later: show it briefly, then clear
+        clearTimeout(peek);
+        $("#reason").classList.remove("gone");
+        peek = setTimeout(() => $("#reason").classList.add("gone"), 4500);
+      }
       segs.forEach((s, k) => s.classList.toggle("lit", lit.has(k) && lit.has((k + 1) % 8)));
       if (lit.size === 8) { if (heart.classList.contains("full")) return;
         heart.classList.add("full");
-        setTimeout(() => $("#ilu").classList.add("iloveu"), calm ? 0 : 2800); // time to read the last line first
-        setTimeout(() => ready("s-reasons"), calm ? 800 : 6200); }
+        setTimeout(() => { $("#ilu").classList.add("iloveu"); $("#reason").classList.add("gone"); }, 3800); // time to read the last line first
+        setTimeout(() => ready("s-reasons"), 7000); }
     };
     heart.append(b);
   });
