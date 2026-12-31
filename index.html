@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#17132b">
+<meta name="format-detection" content="telephone=no">
+<title>For Gucha</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="For Gucha">
+<meta property="og:description" content="tap to open">
+<meta property="og:image" content="https://anchor27.github.io/for-gucha/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2317132b'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23ffcf85'/%3E%3C/svg%3E">
+<link rel="preload" href="caveat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="scenes.css">
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div id="twinkles" aria-hidden="true"></div>
+<canvas id="fireworks" aria-hidden="true"></canvas>
+
+<div class="land" id="land" aria-hidden="true">
+  <svg class="hill far" viewBox="0 0 400 100" preserveAspectRatio="none"><path d="M0 40Q70 4 160 30T320 18T400 34V100H0Z"/></svg>
+  <svg class="thread" id="thread" viewBox="0 0 400 60" preserveAspectRatio="none"><path class="glow" d="M0 8Q200 74 400 8"/><path class="line" d="M0 8Q200 74 400 8"/><path class="spark" pathLength="100" d="M0 8Q200 74 400 8"/></svg>
+  <div class="house" id="house-a"></div>
+  <div class="house" id="house-b"></div>
+  <div class="house one" id="house-one"></div>
+  <svg class="hill near" viewBox="0 0 400 100" preserveAspectRatio="none"><path d="M0 9Q100 1 200 5T400 7V100H0Z"/></svg>
+  <span class="city" id="city-a"></span><span class="city" id="city-b"></span>
+</div>
+
+<button id="back" class="corner left" aria-label="Go back" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+<button id="music" class="corner right" aria-label="Pause music" hidden><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/><path class="slash" d="M4 4l16 16"/></svg></button>
+
+<main>
+  <section class="screen" id="s-envelope">
+    <div class="mid">
+      <button id="envelope" class="envelope">
+        <span class="env-back"></span>
+        <span class="env-letter"><span id="letter-line"></span></span>
+        <span class="env-front"></span>
+        <span class="env-flap"></span>
+        <span class="env-seal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.6A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.4C19 15.6 12 20 12 20z"/></svg></span>
+        <span class="env-name"></span>
+      </button>
+      <p class="hint" id="open-hint">tap to open</p>
+    </div>
+  </section>
+
+  <section class="screen" id="s-photos">
+    <div class="mid">
+      <div id="stack" class="stack" role="button" tabindex="0" aria-label="Next picture"></div>
+      <p id="photo-hint" class="hint">tap or swipe</p>
+    </div>
+    <button class="next wait">next</button>
+  </section>
+
+  <section class="screen" id="s-messages">
+    <div id="message" aria-live="polite"></div>
+    <button class="next wait">next</button>
+  </section>
+
+  <section class="screen" id="s-reasons">
+    <div class="mid">
+      <div id="heart" class="heart"></div>
+      <p id="reason" aria-live="polite"><span class="hint">tap the stars</span></p>
+    </div>
+    <button class="next wait">next</button>
+  </section>
+
+  <section class="screen scroll" id="s-sorry">
+    <article id="note" class="note"></article>
+    <button id="voice-btn" class="voice" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5.5v13l11-6.5z"/><path class="i-pause" d="M7 5.5h3.6v13H7zM13.4 5.5H17v13h-3.6z"/></svg><span>hear me say it</span></button>
+    <div id="seek-row" class="seek" hidden><span id="t-now">0:00</span><input id="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Move back or forward in the voice note"><span id="t-all">0:00</span></div>
+    <div class="foot"><button class="next wait">next</button></div>
+  </section>
+
+  <section class="screen" id="s-midnight">
+    <div class="mid" id="waiting">
+      <h2 id="till"></h2>
+      <div id="clock" class="clock" role="timer"></div>
+      <button id="now" class="next"></button>
+    </div>
+    <div class="mid" id="party" hidden><h1 id="hny"></h1></div>
+    <div class="mid" id="quiet" hidden>
+      <div id="reunion"></div>
+      <p id="last"></p><p id="last-from"></p>
+    </div>
+    <button id="again" class="next soft" hidden></button>
+  </section>
+</main>
+
+<audio id="song" src="song.mp3" loop preload="auto"></audio>
+<audio id="voice" src="voice.m4a" preload="none"></audio>
+<script src="content.js"></script>
+<script src="scenes.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

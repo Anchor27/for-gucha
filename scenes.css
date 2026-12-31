@@ -1,0 +1,66 @@
+/* Only the top polaroid moves, so older phones stay smooth. */
+.shot:not(.top) *{animation-play-state:paused!important}
+.shot svg svg{overflow:hidden}
+.pulse{animation:pulse 4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.55}}
+.say-a,.say-b{animation:say 5s ease-in-out infinite;opacity:0}
+.say-b{animation-delay:2.5s}
+@keyframes say{0%,60%,100%{opacity:0;transform:translateY(6px)}12%,48%{opacity:1;transform:none}}
+.sway{transform-origin:150px 285px;animation:sway 4.4s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-3.5deg)}50%{transform:rotate(3.5deg)}}
+.tune{animation:note 4.4s ease-out infinite;opacity:0}
+.tune.late,.zzz.late{animation-delay:2.2s}
+@keyframes note{20%{opacity:1}100%{opacity:0;transform:translate(8px,-46px) rotate(12deg)}}
+.beat{animation:beat 2.2s ease-in-out infinite}
+@keyframes beat{50%{transform:scale(1.18)}}
+.bulb{animation:pulse 3s ease-in-out infinite}.bulb.late{animation-delay:1.5s}
+.rush{animation:rush 1.8s linear infinite}
+@keyframes rush{to{transform:translateX(-272px)}}
+.ride{animation:ride 1.1s ease-in-out infinite}
+@keyframes ride{50%{transform:translateY(1.2px)}}
+.strap{transform-origin:150px 14px;animation:strap 2.6s ease-in-out infinite}
+@keyframes strap{0%,100%{transform:skewX(-7deg)}50%{transform:skewX(7deg)}}
+.breathe{animation:breathe 4.5s ease-in-out infinite}
+@keyframes breathe{50%{transform:translateY(-2.5px)}}
+.zzz{animation:note 4.4s ease-out infinite;opacity:0}
+.flash{opacity:0;animation:flash 6s ease-out infinite 1.5s}
+@keyframes flash{0%{opacity:0}3%{opacity:1}14%,100%{opacity:0}}
+.drift{animation:drift 16s linear infinite}
+@keyframes drift{to{transform:translateX(-300px)}}
+.road{animation:road .7s linear infinite}
+@keyframes road{to{transform:translateX(-60px)}}
+.spin{animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bob{animation:ride .5s ease-in-out infinite}
+.splash{animation:pulse .6s ease-in-out infinite}
+.rain{animation:rain .9s linear infinite}
+@keyframes rain{to{transform:translateY(310px)}}
+.wv{animation:wv 6s linear infinite}.wv.back{animation-duration:8s;animation-direction:reverse}
+@keyframes wv{to{transform:translateX(60px)}}
+.foam{animation:foam 5s ease-in-out infinite}
+@keyframes foam{50%{transform:translateY(7px)}}
+.cheer{transform-origin:0 32px;animation:cheer 2.4s ease-in-out infinite}
+@keyframes cheer{50%{transform:rotate(3deg) scaleY(1.06)}}
+
+/* she steps down once, when this picture comes to the top */
+.getdown{animation:getdown 2.8s ease-in-out 1.6s both}
+@keyframes getdown{0%{transform:none}45%{transform:translate(-10px,14px)}60%{transform:translate(-12px,14px)}100%{transform:translate(-30px,46px)}}
+.munch{animation:breathe 3.6s ease-in-out infinite -1.8s}
+.eager{animation:ride 1.2s ease-in-out infinite}
+
+#reunion svg{display:block;width:100%;overflow:visible}
+.after,.before{transition:opacity .7s}
+.after{opacity:0}
+.runner{transform:translateX(-150px)}
+.go .runner{animation:run 2.6s cubic-bezier(.4,.1,.6,1) .8s both}
+@keyframes run{to{transform:translateX(2px)}}
+.go .bounce{animation:bounce .34s ease-in-out infinite}
+@keyframes bounce{50%{transform:translateY(-5px)}}
+.leg-a,.leg-b{transform-origin:0 80px}
+.go .leg-a{animation:leg .68s ease-in-out infinite}
+.go .leg-b{animation:leg .68s ease-in-out infinite -.34s}
+@keyframes leg{0%,100%{transform:rotate(-34deg)}50%{transform:rotate(34deg)}}
+.met .before{opacity:0}.met .after{opacity:1}
+.met .hugsway{transform-origin:150px 180px;animation:sway2 5s ease-in-out infinite}
+@keyframes sway2{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
+.met .rise-heart{animation:note 4s ease-out infinite .6s;opacity:0}
