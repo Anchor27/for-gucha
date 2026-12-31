@@ -376,8 +376,8 @@
     placeHouses();
     $("#party").hidden = false;
     startFireworks();
-    after(SHOW + 1500, () => $("#hny").classList.add("gone"));
-    after(SHOW + 4500, quiet);
+    after(SHOW + 1500, () => { $("#hny").classList.add("gone"); fw.style.opacity = 0; });
+    after(SHOW + 3500, quiet);
   }
   function quiet() {
     stage = "quiet";
@@ -408,7 +408,7 @@
   };
 
   /* ── fireworks: glowing heads, long trails ── */
-  const SHOW = calm ? 5000 : 24000;
+  const SHOW = calm ? 5000 : 6500; // rockets stop here; the hug scene starts 3.5s later
   const fw = $("#fireworks"), fx = fw.getContext("2d");
   const HUES = [[255, 196, 110], [255, 150, 110], [255, 120, 130], [255, 226, 170], [240, 150, 190], [255, 178, 80]];
   const glow = HUES.map((c) => {
@@ -459,9 +459,9 @@
     const time = now - t0;
     if (time < SHOW && now > nextUp) {
       launch();
-      const finale = time > SHOW - 5500;
+      const finale = time > SHOW - 3000;
       if (finale) launch();
-      nextUp = now + (finale ? rand(380, 620) : rand(900, 1700));
+      nextUp = now + (finale ? rand(380, 620) : rand(700, 1200));
     }
     rockets = rockets.filter((r) => {
       r.t += dt / r.d;
@@ -491,7 +491,7 @@
       return;
     }
     t0 = last = performance.now();
-    nextUp = t0 + 1500;
+    nextUp = t0 + 1100;
     launch(W * 0.3, H * 0.2, "round");
     launch(W * 0.72, H * 0.14, "willow");
     raf = requestAnimationFrame(frame);
